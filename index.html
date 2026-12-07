@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taneem Ahmed — iOS Developer · M.Sc. Data Science @ TU Dortmund</title>
+  <meta name="description" content="Taneem Ahmed: M.Sc. Data Science student at TU Dortmund and iOS developer. Native apps in Swift, SwiftUI and ARKit, deep learning research, competitive programming in C++." />
+  <meta name="theme-color" content="#030712" />
+  <meta property="og:title" content="Taneem Ahmed — Portfolio" />
+  <meta property="og:description" content="iOS engineering, data science, deep learning research and competitive programming." />
+  <meta property="og:image" content="assets/img/suit.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231d4ed8'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23030712'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,sans-serif' font-size='28' fill='url(%23g)'%3Eta%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Syne:wght@500;700;800&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <noscript><style>.loader{display:none}.reveal{opacity:1;transform:none;filter:none}.hero__title .split{clip-path:none}</style></noscript>
+</head>
+<body>
+  <!-- SVG filters used by the colour-vision lab -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="protanopia"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter>
+    <filter id="deuteranopia"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+    <filter id="tritanopia"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
+    <filter id="achromatopsia"><feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0"/></filter>
+  </svg>
+
+  <!-- Preloader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="loader__mono">compiling portfolio.cpp</span>
+      <span class="loader__count" id="loaderCount">0</span>
+    </div>
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+  </div>
+
+  <!-- Cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <svg viewBox="0 0 28 28" width="28" height="28"><defs><linearGradient id="cursorGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9" /><stop offset=".5" stop-color="#38bdf8" /><stop offset="1" stop-color="#1d4ed8" /></linearGradient></defs><path d="M3.5 2.5 24 11.6l-9.1 2.9-3.4 9.3z" fill="url(#cursorGrad)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" /></svg>
+  </div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span id="cursorLabel"></span></div>
+
+  <!-- Background atmosphere -->
+  <div class="aurora" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" data-magnetic>ta<span>.</span></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#lab">Lab</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="cv" id="cv">
+      <button class="cv__btn" id="cvBtn" aria-expanded="false" aria-controls="cvMenu">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <span>CV</span>
+      </button>
+      <div class="cv__menu" id="cvMenu">
+        <p class="cv__head">Download CV <small>EN · DE</small></p>
+        <div class="cv__row">
+          <div><b>Data Analyst</b><small>Python · SQL · MySQL · Excel</small></div>
+          <a href="assets/cv/Taneem_Ahmed_CV_Data_EN.pdf" target="_blank" rel="noopener" aria-label="Data Analyst CV in English">EN</a>
+          <a href="assets/cv/Taneem_Ahmed_CV_Data_DE.pdf" target="_blank" rel="noopener" aria-label="Data Analyst CV auf Deutsch">DE</a>
+        </div>
+        <div class="cv__row">
+          <div><b>iOS Developer</b><small>Swift · SwiftUI · ARKit</small></div>
+          <a href="assets/cv/Taneem_Ahmed_CV_iOS_EN.pdf" target="_blank" rel="noopener" aria-label="iOS Developer CV in English">EN</a>
+          <a href="assets/cv/Taneem_Ahmed_CV_iOS_DE.pdf" target="_blank" rel="noopener" aria-label="iOS-Entwickler CV auf Deutsch">DE</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav__status">
+      <span class="pulse"></span>
+      <span>Dortmund · <time id="clock">--:--</time></span>
+    </div>
+    <button class="nav__burger" id="burger" aria-label="Open menu"><span></span><span></span></button>
+  </header>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#lab">Lab</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+  </div>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__grid container">
+        <div class="hero__text">
+          <p class="eyebrow reveal"><span class="dot"></span> M.Sc. Data Science @ TU Dortmund · iOS Engineer</p>
+          <h1 class="hero__title" aria-label="Taneem Ahmed">
+            <span class="line"><span class="split">Taneem</span></span>
+            <span class="line"><span class="split accent">Ahmed</span></span>
+          </h1>
+          <p class="hero__role reveal">
+            <span class="mono">&gt;</span> I am a <span class="scramble" id="scramble">iOS Developer</span><span class="caret">_</span>
+          </p>
+          <p class="hero__bio reveal">
+            I build native iOS apps in <b>Swift</b>, <b>SwiftUI</b> and <b>ARKit</b>, study
+            <b>Data Science</b> at TU Dortmund, and wrote my thesis on helping people
+            <i class="serif">see colour better</i>. Before that I solved 1000+ contest problems in <b>C++</b>.
+          </p>
+          <div class="hero__cta reveal">
+            <a href="#work" class="btn btn--primary" data-magnetic data-cursor="View">
+              <span>See my work</span>
+              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="https://github.com/TaneemAhmed2013102" target="_blank" rel="noopener" class="btn btn--ghost" data-magnetic data-cursor="Open">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/taneem-ahmed-248149215/" target="_blank" rel="noopener" class="btn btn--ghost" data-magnetic data-cursor="Connect">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal">
+          <div class="portrait" id="portrait" data-cursor="Hi!">
+            <div class="portrait__frame graded">
+              <img src="assets/img/suit.jpg" alt="Taneem Ahmed in a charcoal double-breasted suit and red tie" />
+              <div class="portrait__shine"></div>
+            </div>
+            <div class="float-chip chip-1"><span class="mono">C++</span> &amp; <span class="mono">Swift</span></div>
+            <div class="float-chip chip-2">ICPC Dhaka Regional <b>'22</b> · Honorable Mention</div>
+            <div class="float-chip chip-3">🎓 B.Sc. CSE · <b>Cum Laude</b></div>
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="scroll-cue" aria-label="Scroll down">
+        <span>scroll</span><i></i>
+      </a>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about section" id="about">
+      <div class="container about__grid">
+        <div class="about__media reveal">
+          <div class="about__img graded">
+            <img src="assets/img/graduation.jpg" alt="Taneem Ahmed in graduation gown and cap at North South University" loading="lazy" />
+          </div>
+          <div class="about__stamp" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs><path id="circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+              <text><textPath href="#circle"> B.Sc. CSE · North South University </textPath></text>
+            </svg>
+            <span>🎓</span>
+          </div>
+        </div>
+
+        <div class="about__text">
+          <p class="section-label reveal"><span>01</span> About</p>
+          <h2 class="section-title reveal">Engineer by curiosity,<br /><em class="serif">problem-solver</em> by habit.</h2>
+          <p class="reveal">
+            I'm <b>Taneem Ahmed</b>, an M.Sc. <b>Data Science</b> student at <b>TU Dortmund University</b>,
+            in the joint program of the Faculties of Statistics, Computer Science and Mathematics.
+            Before Germany I earned my B.Sc. in Computer Science &amp; Engineering at
+            <b>North South University</b>, Dhaka, graduating <b>Cum Laude</b>.
+          </p>
+          <p class="reveal">
+            I build <b>native iOS apps</b>: an AR measuring tape, a real-time Firebase messenger and
+            SwiftUI readers. My bachelor thesis was a CNN autoencoder that recolours images for people with
+            <b>colour vision deficiency</b>. It all started in competitive programming: 1000+ problems,
+            an ICPC Regional, and the habit of thinking about complexity before writing code.
+          </p>
+          <p class="reveal muted">
+            I've also been a teaching assistant, hosted programming-contest ceremonies and built robo-soccer bots.
+            Outside work: music, gaming, sports, reading and travel.
+          </p>
+
+          <div class="stats">
+            <div class="stat reveal"><b data-count="1000" data-suffix="+">0</b><span>contest problems solved</span></div>
+            <div class="stat reveal"><b data-count="3.6" data-decimals="2">0</b><span>CGPA · Cum Laude (German grade 1.6)</span></div>
+            <div class="stat reveal"><b data-count="126" data-suffix="th">0</b><span>of 1,648 teams, ICPC Dhaka Regional</span></div>
+            <div class="stat reveal"><b data-count="22.9" data-decimals="1" data-suffix="%">0</b><span>more distinct colours vs. corrective glasses (thesis)</span></div>
+          </div>
+
+          <div class="langs reveal">
+            <span class="langs__label">Languages</span>
+            <span>English <i>C1</i></span><span>Bengali <i>Native</i></span><span>German <i>A1</i></span><span>Hindi</span><span>Urdu</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS BENTO ============ -->
+    <section class="skills section" id="skills">
+      <div class="container">
+        <p class="section-label reveal"><span>02</span> Toolbox</p>
+        <h2 class="section-title reveal">What I work <em class="serif">with</em>.</h2>
+        <div class="bento">
+          <article class="bento__card spot reveal b-wide">
+            <div class="bento__icon">
+              <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 18h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <h3>iOS Engineering</h3>
+            <p>Native apps, from the UI layer to offline storage and sync.</p>
+            <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>UIKit</li><li>ARKit</li><li>SceneKit</li><li>SwiftData</li><li>CoreLocation</li><li>URLSession · Codable</li><li>Firebase Auth · Firestore</li><li>Xcode</li><li>SPM · CocoaPods</li></ul>
+          </article>
+          <article class="bento__card spot reveal">
+            <div class="bento__icon">
+              <svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="19" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.6 7.2 10.4 9M17.4 7.2 13.6 9M12 12v4" stroke="currentColor" stroke-width="1.6"/></svg>
+            </div>
+            <h3>Data &amp; Deep Learning</h3>
+            <p>M.Sc. Data Science coursework, real-world data analysis, and CNNs, autoencoders and GNNs.</p>
+            <ul class="tags"><li>Python</li><li>SQL · MySQL</li><li>Excel · VBA</li><li>Jupyter</li><li>CNN</li><li>GNN</li></ul>
+          </article>
+          <article class="bento__card spot reveal">
+            <div class="bento__icon">
+              <svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Problem Solving</h3>
+            <p>1000+ problems solved. ICPC Asia Dhaka Regionalist with NSU Problem Solvers.</p>
+            <ul class="tags"><li>C++</li><li>C</li><li>Algorithms</li><li>Data Structures</li></ul>
+          </article>
+          <article class="bento__card spot reveal b-wide">
+            <div class="bento__icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 8h18M8 21h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Web &amp; Backend</h3>
+            <p>Full-stack university projects: scrapers, hospital management and student tools.</p>
+            <ul class="tags"><li>JavaScript</li><li>React</li><li>Django</li><li>MySQL</li><li>Java</li><li>JavaFX</li><li>HTML · CSS</li><li>Git · GitHub · GitLab</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="experience section" id="experience">
+      <div class="container">
+        <p class="section-label reveal"><span>03</span> Experience</p>
+        <h2 class="section-title reveal">Where I've <em class="serif">worked</em>.</h2>
+        <div class="exp">
+          <article class="exp__row spot reveal">
+            <div class="exp__when"><span>Mar 2026</span><span>May 2026</span></div>
+            <div class="exp__main">
+              <h3>Data Analyst</h3>
+              <p class="exp__org">Autism Society Habilitation Organization (ASHO) · New York, USA</p>
+            </div>
+            <ul class="exp__points">
+              <li>Analysed resident data to identify needs, assess support requirements and inform case decisions.</li>
+              <li>Turned resident information into structured insights used to set support and referrals.</li>
+              <li>Kept structured case documentation and sent referrals to Public Health Solutions.</li>
+            </ul>
+          </article>
+          <article class="exp__row spot reveal">
+            <div class="exp__when"><span>Jan 2023</span><span>Jan 2024</span></div>
+            <div class="exp__main">
+              <h3>Undergraduate Teaching Assistant</h3>
+              <p class="exp__org">North South University · Dhaka, Bangladesh</p>
+            </div>
+            <ul class="exp__points">
+              <li>Supported faculty with academic, administrative and course-management work.</li>
+              <li>Managed assignments, reviewed quizzes and coordinated with students and teaching staff.</li>
+            </ul>
+          </article>
+          <article class="exp__row spot reveal">
+            <div class="exp__when"><span>2021</span><span>2023</span></div>
+            <div class="exp__main">
+              <h3>Sport Programmer</h3>
+              <p class="exp__org">NSU Problem Solvers (NSUPS) · Dhaka, Bangladesh</p>
+            </div>
+            <ul class="exp__points">
+              <li>Represented NSU at the 2022 ICPC Asia Dhaka Regional Contest.</li>
+              <li>Solved 1000+ problems across competitive-programming platforms and helped organise contests.</li>
+            </ul>
+          </article>
+          <article class="exp__row spot reveal">
+            <div class="exp__when"><span>2018</span><span>2019</span></div>
+            <div class="exp__main">
+              <h3>Secretary of Public Relation Department</h3>
+              <p class="exp__org">Notre Dame Outward Bound Adventure Club (OBAC) · Dhaka, Bangladesh</p>
+            </div>
+            <ul class="exp__points">
+              <li>Responsible for managing private sponsorships for events.</li>
+              <li>Organiser of the National Adventure Festival 2019.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="work section" id="work">
+      <div class="container">
+        <div class="work__head">
+          <div>
+            <p class="section-label reveal"><span>04</span> Selected work</p>
+            <h2 class="section-title reveal">Things I've <em class="serif">shipped</em>.</h2>
+          </div>
+          <div class="filters reveal" role="tablist" aria-label="Filter projects">
+            <button class="filter active" data-filter="all">All</button>
+            <button class="filter" data-filter="ios">iOS</button>
+            <button class="filter" data-filter="ml">ML</button>
+            <button class="filter" data-filter="web">Web</button>
+          </div>
+        </div>
+
+        <div class="projects" id="projects">
+          <a class="project spot tilt feature reveal" data-cat="ios" href="https://github.com/TaneemAhmed2013102/Sforza-iOS" target="_blank" rel="noopener" data-cursor="Open">
+            <div class="project__top"><span class="project__no">01</span><span class="project__year">2026</span></div>
+            <div class="project__art art-sforza" aria-hidden="true">
+              <div class="phone"><div class="phone__col"></div><div class="phone__col"></div><div class="phone__col"></div></div>
+            </div>
+            <h3>Sforza for iOS</h3>
+            <p>A native SwiftUI job-application tracker: board, CVs, cover letters, knowledge base and job search. Works offline on SwiftData and syncs both ways with a Sforza account. Includes optional "My AI" integrations and four themes.</p>
+            <ul class="tags"><li>SwiftUI</li><li>SwiftData</li><li>Sync</li><li>iOS 18+</li></ul>
+            <span class="project__arrow">↗</span>
+          </a>
+
+          <a class="project spot tilt feature reveal" data-cat="ml" href="https://github.com/TaneemAhmed2013102/Daltonization" target="_blank" rel="noopener" data-cursor="Open">
+            <div class="project__top"><span class="project__no">02</span><span class="project__year">B.Sc. thesis</span></div>
+            <div class="project__art art-dalton" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <h3>Autoencoder Daltonization</h3>
+            <p>My bachelor thesis: a CNN autoencoder that enhances daltonized images for colour vision deficiency, benchmarked against glass-based correction: <b>+22.9%</b> distinct colours vs. VINO, <b>29%</b> better CCI vs. EnChroma CX1, in real time.</p>
+            <ul class="tags"><li>CNN Autoencoder</li><li>SSIM · PSNR · LPIPS</li><li>Python</li></ul>
+            <span class="project__arrow">↗</span>
+          </a>
+
+          <a class="project spot tilt reveal" data-cat="ml" href="https://github.com/TaneemAhmed2013102/Node-Classification" target="_blank" rel="noopener" data-cursor="Open">
+            <div class="project__top"><span class="project__no">03</span><span class="project__year">GNN</span></div>
+            <div class="project__art art-graph" aria-hidden="true">
+              <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet"><line class="e" x1="40" y1="40" x2="95" y2="25"/><line class="e" x1="40" y1="40" x2="70" y2="100"/><line class="e" x1="95" y1="25" x2="145" y2="68"/><line class="e" x1="70" y1="100" x2="145" y2="68"/><line class="e" x1="145" y1="68" x2="195" y2="28"/><line class="e" x1="145" y1="68" x2="190" y2="112"/><line class="e" x1="195" y1="28" x2="250" y2="60"/><line class="e" x1="190" y1="112" x2="250" y2="60"/><line class="e" x1="250" y1="60" x2="285" y2="112"/><line class="e" x1="190" y1="112" x2="285" y2="112"/><line class="e" x1="70" y1="100" x2="125" y2="128"/><line class="e" x1="125" y1="128" x2="190" y2="112"/><line class="e" x1="95" y1="25" x2="195" y2="28"/><circle class="n c1 seed" cx="40" cy="40" r="7" style="--d:0s"/><circle class="n c1" cx="95" cy="25" r="7" style="--d:0.6s"/><circle class="n c1" cx="70" cy="100" r="7" style="--d:0.6s"/><circle class="n c2 seed" cx="145" cy="68" r="7" style="--d:0s"/><circle class="n c2" cx="195" cy="28" r="7" style="--d:0.6s"/><circle class="n c2" cx="190" cy="112" r="7" style="--d:0.6s"/><circle class="n c2" cx="125" cy="128" r="7" style="--d:1.2s"/><circle class="n c3 seed" cx="250" cy="60" r="7" style="--d:0s"/><circle class="n c3" cx="285" cy="112" r="7" style="--d:0.6s"/></svg>
+              <div class="art-graph__legend"><span class="l1">Class A</span><span class="l2">Class B</span><span class="l3">Class C</span></div>
+            </div>
+            <h3>Node Classification</h3>
+            <p>Predicting paper topics from citation graphs on Cora, CiteSeer and PubMed (up to 19,717 nodes and 44,338 edges), semi-supervised.</p>
+            <ul class="tags"><li>Graph ML</li><li>Jupyter</li></ul>
+            <span class="project__arrow">↗</span>
+          </a>
+
+          <a class="project spot tilt reveal" data-cat="ios" href="https://github.com/TaneemAhmed2013102/iOS-Swift-App-Development" target="_blank" rel="noopener" data-cursor="Open">
+            <div class="project__top"><span class="project__no">04</span><span class="project__year">2024 – 2025</span></div>
+            <h3>iOS App Collection</h3>
+            <ul class="apps">
+              <li><b>Rulery</b><span>ARKit plane detection and 3D distance measurement with haptics</span></li>
+              <li><b>WinkChat</b><span>Real-time UIKit messenger on Firebase, with typing indicators</span></li>
+              <li><b>Clima</b><span>CoreLocation and OpenWeather weather app</span></li>
+              <li><b>Hack404News</b><span>SwiftUI Hacker News reader via the Algolia API</span></li>
+              <li><b>CatchyMoon</b><span>Puts a 3D Moon in your room with ARKit and SceneKit</span></li>
+            </ul>
+            <ul class="tags"><li>ARKit</li><li>UIKit</li><li>SwiftUI</li><li>Firebase</li></ul>
+            <span class="project__arrow">↗</span>
+          </a>
+
+          <a class="project spot tilt reveal" data-cat="web" href="https://github.com/TaneemAhmed2013102/BechaKena_Scraper" target="_blank" rel="noopener" data-cursor="Open">
+            <div class="project__top"><span class="project__no">05</span><span class="project__year">2023</span></div>
+            <h3>BechaKena Scraper</h3>
+            <p>Scrapes book listings from sites like Rokomari and Boibitan into MySQL. Django API with a ReactJS frontend.</p>
+            <ul class="tags"><li>Python</li><li>Django</li><li>React</li><li>MySQL</li></ul>
+            <span class="project__arrow">↗</span>
+          </a>
+
+          <a class="project spot tilt reveal" data-cat="web" href="https://github.com/TaneemAhmed2013102/ShasthoSeba" target="_blank" rel="noopener" data-cursor="Open">
+            <div class="project__top"><span class="project__no">06</span><span class="project__year">2023</span></div>
+            <h3>ShasthoSeba</h3>
+            <p>A centralised hospital management system.</p>
+            <ul class="tags"><li>JavaScript</li></ul>
+            <span class="project__arrow">↗</span>
+          </a>
+
+          <a class="project spot tilt reveal" data-cat="web" href="https://github.com/TaneemAhmed2013102/Student-Companion" target="_blank" rel="noopener" data-cursor="Open">
+            <div class="project__top"><span class="project__no">07</span><span class="project__year">2023</span></div>
+            <h3>Student Companion</h3>
+            <p>Hackathon project for international and migrating students. Made the <b>top 35</b> at Orbitax SUST SWE Technovent 2023, a 36-hour hackathon.</p>
+            <ul class="tags"><li>JavaScript</li></ul>
+            <span class="project__arrow">↗</span>
+          </a>
+
+          <a class="project spot tilt archive reveal" data-cat="web" href="https://github.com/TaneemAhmed2013102?tab=repositories" target="_blank" rel="noopener" data-cursor="Browse">
+            <div class="project__top"><span class="project__no">08</span><span class="project__year">Archive</span></div>
+            <h3>Earlier experiments</h3>
+            <ul class="archive__list">
+              <li><span>JavaFX Project</span><span class="mono">Java</span></li>
+              <li><span>React Todo App</span><span class="mono">React</span></li>
+              <li><span>Resume in HTML/CSS</span><span class="mono">HTML</span></li>
+              <li><span>Learning iOS Applications</span><span class="mono">Swift</span></li>
+            </ul>
+            <span class="project__arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LAB ============ -->
+    <section class="lab section" id="lab">
+      <div class="container">
+        <p class="section-label reveal"><span>05</span> Interactive lab</p>
+        <h2 class="section-title reveal">See the world the way <em class="serif">1 in 12 men</em> do.</h2>
+        <p class="lab__intro reveal">
+          My research starts from this problem. Drag the handle to compare normal vision with a
+          simulated colour vision deficiency, then pick a type.
+        </p>
+
+        <div class="lab__wrap reveal">
+          <div class="compare" id="compare" data-cursor="Drag">
+            <img src="assets/img/street.jpg" alt="Taneem walking down a colourful old-town street in Germany" class="compare__base" loading="lazy" />
+            <div class="compare__overlay" id="compareOverlay">
+              <img src="assets/img/street.jpg" alt="" aria-hidden="true" id="cvdImg" style="filter:url(#deuteranopia)" loading="lazy" />
+            </div>
+            <div class="compare__handle" id="compareHandle"><span>⟷</span></div>
+            <span class="compare__tag left">Normal vision</span>
+            <span class="compare__tag right" id="cvdTag">Deuteranopia</span>
+            <input type="range" min="0" max="100" value="50" id="compareRange" aria-label="Comparison slider" />
+          </div>
+          <div class="lab__controls">
+            <button class="cvd" data-cvd="protanopia">Protanopia<small>no red cones</small></button>
+            <button class="cvd active" data-cvd="deuteranopia">Deuteranopia<small>no green cones</small></button>
+            <button class="cvd" data-cvd="tritanopia">Tritanopia<small>no blue cones</small></button>
+            <button class="cvd" data-cvd="achromatopsia">Achromatopsia<small>no colour</small></button>
+            <a class="lab__link" href="https://github.com/TaneemAhmed2013102/Daltonization" target="_blank" rel="noopener" data-magnetic>Read the research ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ JOURNEY ============ -->
+    <section class="journey section" id="journey">
+      <div class="container">
+        <p class="section-label reveal"><span>06</span> Journey</p>
+        <h2 class="section-title reveal">From Dhaka, BD to <em class="serif">Dortmund, Germany</em>.</h2>
+        <div class="timeline" id="timeline">
+          <div class="timeline__line"><span id="timelineFill"></span></div>
+
+          <div class="tl reveal">
+            <span class="tl__year">2026</span>
+            <div class="tl__card spot">
+              <h3>M.Sc. Data Science, TU Dortmund</h3>
+              <p>Started my Master's in April in the joint program of the Faculties of Statistics, Computer Science and Mathematics. Also worked as a Data Analyst for ASHO (New York) from March to May, and built <b>Sforza for iOS</b>.</p>
+            </div>
+          </div>
+
+          <div class="tl reveal">
+            <span class="tl__year">2025</span>
+            <div class="tl__card spot">
+              <h3>Shipping iOS apps</h3>
+              <p>Rulery, WinkChat, Clima, Hack404News and CatchyMoon: ARKit, UIKit, SwiftUI, Firebase and REST APIs.</p>
+            </div>
+          </div>
+
+          <div class="tl reveal">
+            <span class="tl__year">2024</span>
+            <div class="tl__card spot">
+              <h3>B.Sc. CSE, North South University: Cum Laude</h3>
+              <p>Graduated with a 3.60 CGPA (German grade 1.6). Thesis: <i>Autoencoder-Based Enhancement of Daltonized Images for Color Vision Deficiency</i>.</p>
+            </div>
+          </div>
+
+          <div class="tl reveal">
+            <span class="tl__year">2023</span>
+            <div class="tl__card spot">
+              <h3>ICPC Asia Dhaka Regional</h3>
+              <p>Made the 2022 Regional for the first time with team <span class="mono">NSU_ShomisshaKi</span>: 126th of 1,648 teams in the preliminary, then <b>Honorable Mention</b> at the Regional (89th of 164).</p>
+            </div>
+          </div>
+
+          <div class="tl reveal">
+            <span class="tl__year">2023</span>
+            <div class="tl__card spot">
+              <h3>TA, hackathon &amp; scholarship</h3>
+              <p>Became an Undergraduate Teaching Assistant. Student Companion reached the top 35 at Orbitax SUST SWE Technovent. Received NSU's merit-based scholarship and hosted the INJPC Summer 2023 prize giving.</p>
+            </div>
+          </div>
+
+          <div class="tl reveal">
+            <span class="tl__year">2022</span>
+            <div class="tl__card spot">
+              <h3>Robo soccer</h3>
+              <p>Competed with NSU's robotics team at iTech Expo 2022 (IUBAT with IIT Bombay), BracU Traction Omniverse (my best run) and ESONANCE 2023 at IUT. We were also featured on Channel 24.</p>
+            </div>
+          </div>
+
+          <div class="tl reveal">
+            <span class="tl__year">2021</span>
+            <div class="tl__card spot">
+              <h3>NSU Problem Solvers</h3>
+              <p>Joined as a sport programmer. Placed 265th of 1,747 teams in the ICPC Dhaka preliminary and reached Round 1 of Facebook Hacker Cup.</p>
+            </div>
+          </div>
+
+          <div class="tl reveal">
+            <span class="tl__year">2020</span>
+            <div class="tl__card spot">
+              <h3>North South University</h3>
+              <p>Started the B.Sc. in Computer Science &amp; Engineering.</p>
+            </div>
+          </div>
+
+          <div class="tl reveal">
+            <span class="tl__year">2019</span>
+            <div class="tl__card spot">
+              <h3>Notre Dame College: HSC, GPA 5.00</h3>
+              <p>HSC Board Scholarship, 329th in Dhaka Board. PR Secretary at the Outward Bound Adventure Club and organiser of the National Adventure Festival 2019.</p>
+            </div>
+          </div>
+
+          <div class="tl reveal">
+            <span class="tl__year">2017</span>
+            <div class="tl__card spot">
+              <h3>Shamsul Haque Khan School &amp; College: SSC, GPA 5.00</h3>
+              <p>Science group. Member of the school Science Club.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY (horizontal) ============ -->
+    <section class="hscroll" id="gallery">
+      <div class="hscroll__sticky">
+        <div class="hscroll__track" id="hTrack">
+          <div class="hcard hcard--intro">
+            <p class="section-label"><span>07</span> Off the keyboard</p>
+            <h2 class="section-title">Life in <em class="serif">frames</em>.</h2>
+            <p class="muted">Keep scrolling →</p>
+          </div>
+           <figure class="hcard graded hcard--tall">
+            <img src="assets/img/autumn.png" alt="Taneem in a forest path covered in autumn leaves" loading="lazy" />
+            <figcaption><span class="mono">14</span> Autumn walks</figcaption>
+          </figure>
+          <figure class="hcard graded">
+            <img src="assets/img/street.jpg" alt="Old-town street in Germany on a summer day" loading="lazy" />
+            <figcaption><span class="mono">13</span> Summer streets, Germany</figcaption>
+          </figure>
+          <figure class="hcard graded hcard--wide">
+            <img src="assets/img/tu-dortmund-statistik.jpg" alt="Group selfie with fellow students at the Department of Statistics, TU Dortmund" loading="lazy" style="object-position: 50% 60%" />
+            <figcaption><span class="mono">12</span> Technische Universität Dortmund, Department of Statistik</figcaption>
+          </figure>
+          <figure class="hcard graded hcard--wide">
+            <img src="assets/img/ceremony.jpg" alt="Receiving the certificate on stage at the NSU SEPS award ceremony" loading="lazy" />
+            <figcaption><span class="mono">10</span> Certificate award ceremony, NSU SEPS, 2024</figcaption>
+          </figure>
+          <figure class="hcard graded">
+            <img src="assets/img/graduation.jpg" alt="Graduation portrait in cap and gown" loading="lazy" />
+            <figcaption><span class="mono">11</span> Cap, Gown, Done.</figcaption>
+          </figure>
+          <figure class="hcard graded hcard--tall">
+            <img src="assets/img/capstone.jpg" alt="Taneem standing under the ECE Capstone Design Project Showcase banner" loading="lazy" style="object-position: 50% 62%" />
+            <figcaption><span class="mono">06</span> Capstone showcase</figcaption>
+          </figure>
+          <figure class="hcard graded">
+            <img src="assets/img/poster.jpg" alt="Taneem presenting the colour vision deficiency research poster at the capstone showcase" loading="lazy" />
+            <figcaption><span class="mono">07</span> Capstone showcase: the CVD research poster</figcaption>
+          </figure>
+          <figure class="hcard graded hcard--tall">
+            <img src="assets/img/thesis.jpg" alt="Taneem holding his bound bachelor thesis in the Department of Electrical and Computer Engineering" loading="lazy" style="object-position: 78% 50%" />
+            <figcaption><span class="mono">08</span> Bachelor thesis defended</figcaption>
+          </figure>
+          <figure class="hcard graded hcard--wide">
+            <img src="assets/img/scholarship.jpg" alt="Taneem receiving the merit-based scholarship letter at North South University" loading="lazy" style="object-position: 50% 35%" />
+            <figcaption><span class="mono">09</span> Merit-based scholarship holder</figcaption>
+          </figure>
+          <figure class="hcard graded hcard--wide">
+            <img src="assets/img/nsu-intra-hosting.jpg" alt="Taneem hosting the prize-giving ceremony of the NSU Intra Programming Contest from the podium" loading="lazy" style="object-position: 30% 50%" />
+            <figcaption><span class="mono">05</span> Hosting the NSU Intra Programming Contest prize-giving</figcaption>
+          </figure>
+          <figure class="hcard graded hcard--wide">
+            <img src="assets/img/icpc.jpg" alt="Taneem and teammates working on problems at the 2022 ICPC Dhaka Regional" loading="lazy" />
+            <figcaption><span class="mono">03</span> ICPC Dhaka Regional '22</figcaption>
+          </figure>
+          <figure class="hcard graded hcard--wide">
+            <img src="assets/img/iut-soccerbot.jpg" alt="Robots playing on the field at the IUT Soccer Bot competition, surrounded by teams" loading="lazy" style="object-position: 50% 60%" />
+            <figcaption><span class="mono">02</span> IUT Soccer Bot competition</figcaption>
+          </figure>
+          <figure class="hcard graded">
+            <img src="assets/img/robosoccer.jpg" alt="Taneem with his team in front of IUBAT at the robo soccer competition" loading="lazy" />
+            <figcaption><span class="mono">01</span> IUBAT Robo Soccer competition</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <p class="section-label reveal"><span>08</span> Contact</p>
+        <h2 class="contact__title reveal">
+          <span>Let's build</span>
+          <span class="gradient-text">something<em class="serif"> good.</em></span>
+        </h2>
+        <p class="contact__sub reveal">Open to iOS, data and ML roles, research collaborations and interesting problems. Write to me or find me on LinkedIn.</p>
+        <div class="contact__mails reveal">
+          <a href="mailto:ahmedtaneem.de@gmail.com" class="contact__mail" data-cursor="Write"><small>Personal</small>ahmedtaneem.de@gmail.com</a>
+          <a href="mailto:taneem.ahmed@tu-dortmund.de" class="contact__mail" data-cursor="Write"><small>University</small>taneem.ahmed@tu-dortmund.de</a>
+        </div>
+        <div class="socials reveal">
+          <a href="https://www.linkedin.com/in/taneem-ahmed-248149215/" target="_blank" rel="noopener" class="social" data-magnetic data-cursor="Say hi"><span>LinkedIn</span><i>↗</i></a>
+          <a href="https://github.com/TaneemAhmed2013102" target="_blank" rel="noopener" class="social" data-magnetic data-cursor="Code"><span>GitHub</span><i>↗</i></a>
+          <a href="https://icpc.global/ICPCID/5176KYSX0HC8" target="_blank" rel="noopener" class="social" data-magnetic data-cursor="ICPC"><span>ICPC</span><i>↗</i></a>
+        </div>
+        <div class="contact__cv reveal">
+          <div class="cv cv--up">
+            <button class="cv__btn" aria-expanded="false" aria-controls="cvMenuContact">
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>CV</span>
+            </button>
+            <div class="cv__menu" id="cvMenuContact">
+              <p class="cv__head">Download CV <small>EN · DE</small></p>
+              <div class="cv__row">
+                <div><b>Data Analyst</b><small>Python · SQL · MySQL · Excel</small></div>
+                <a href="assets/cv/Taneem_Ahmed_CV_Data_EN.pdf" target="_blank" rel="noopener" aria-label="Data Analyst CV in English">EN</a>
+                <a href="assets/cv/Taneem_Ahmed_CV_Data_DE.pdf" target="_blank" rel="noopener" aria-label="Data Analyst CV auf Deutsch">DE</a>
+              </div>
+              <div class="cv__row">
+                <div><b>iOS Developer</b><small>Swift · SwiftUI · ARKit</small></div>
+                <a href="assets/cv/Taneem_Ahmed_CV_iOS_EN.pdf" target="_blank" rel="noopener" aria-label="iOS Developer CV in English">EN</a>
+                <a href="assets/cv/Taneem_Ahmed_CV_iOS_DE.pdf" target="_blank" rel="noopener" aria-label="iOS-Entwickler CV auf Deutsch">DE</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© <span id="year">2026</span> Taneem Ahmed <br /> @ahmedaround </span>
+      <span class="footer__note">Thanks for visiting my profile.<br />Feel free to explore the repositories and research notebooks linked above.</span>
+      <a href="#top" data-magnetic>Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
