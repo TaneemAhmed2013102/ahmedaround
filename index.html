@@ -23,6 +23,8 @@
     <filter id="protanopia"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter>
     <filter id="deuteranopia"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
     <filter id="tritanopia"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
+    <filter id="labL" color-interpolation-filters="linearRGB"><feColorMatrix id="labLm" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+    <filter id="labR" color-interpolation-filters="linearRGB"><feColorMatrix id="labRm" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
     <filter id="achromatopsia"><feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0"/></filter>
   </svg>
 
@@ -124,9 +126,11 @@
 
         <div class="hero__visual reveal">
           <div class="portrait" id="portrait" data-cursor="Hi!">
-            <div class="portrait__frame graded">
-              <img src="assets/img/suit.jpg" alt="Taneem Ahmed in a charcoal double-breasted suit and red tie" />
-              <div class="portrait__shine"></div>
+            <div class="portrait__splash">
+                    <div class="portrait__frame graded">
+                <img class="portrait__photo" src="assets/img/suit.jpg" alt="Taneem Ahmed in a charcoal double-breasted suit and red tie" />
+                    <div class="portrait__shine"></div>
+              </div>
             </div>
             <div class="float-chip chip-1"><span class="mono">C++</span> &amp; <span class="mono">Swift</span></div>
             <div class="float-chip chip-2">ICPC Dhaka Regional <b>'22</b> · Honorable Mention</div>
@@ -309,20 +313,33 @@
             <div class="project__art art-sforza" aria-hidden="true">
               <div class="phone"><div class="phone__col"></div><div class="phone__col"></div><div class="phone__col"></div></div>
             </div>
+              <div class="sfz-art">
+                <figure class="sfz-phone sfz-1"><img src="assets/img/sforza-cv-preview.jpg" alt="The CV editor with a live A4 preview of the CV" loading="lazy" /><figcaption>CV · live preview</figcaption></figure>
+                <figure class="sfz-phone sfz-2"><img src="assets/img/sforza-knowledge.jpg" alt="The knowledge base with a score of 71 and the next steps to improve it" loading="lazy" /><figcaption>Knowledge base</figcaption></figure>
+                <figure class="sfz-phone sfz-3"><img src="assets/img/sforza-job-search.jpg" alt="Job search, with the roles and work modes to look for" loading="lazy" /><figcaption>Job search</figcaption></figure>
+                <figure class="sfz-phone sfz-t sfz-t1"><img src="assets/img/sforza-space.jpg" alt="The board in the Space theme, a dark starfield" loading="lazy" /></figure>
+                <figure class="sfz-phone sfz-t sfz-t2"><img src="assets/img/sforza-sakura.jpg" alt="The board in the Sakura theme, with cherry blossoms" loading="lazy" /></figure>
+                <figure class="sfz-phone sfz-t sfz-t3"><img src="assets/img/sforza-terminal.jpg" alt="The board in the Terminal theme, green on black" loading="lazy" /></figure>
+                <span class="sfz-themes">Themes · Space, Sakura, Terminal</span>
+              </div>
             <h3>Sforza for iOS</h3>
             <p>A native SwiftUI job-application tracker: board, CVs, cover letters, knowledge base and job search. Works offline on SwiftData and syncs both ways with a Sforza account. Includes optional "My AI" integrations and four themes.</p>
             <ul class="tags"><li>SwiftUI</li><li>SwiftData</li><li>Sync</li><li>iOS 18+</li></ul>
             <span class="project__arrow">↗</span>
           </a>
 
-          <a class="project spot tilt feature reveal" data-cat="ml" href="https://taneemahmed2013102.github.io/Daltonization/" target="_blank" rel="noopener" data-cursor="Open">
+          <article class="project spot tilt feature no-arrow reveal" data-cat="ml" data-cursor="Open">
+            <a class="project__cover" href="https://taneemahmed2013102.github.io/Daltonization/" target="_blank" rel="noopener" aria-label="Open the Autoencoder Daltonization research site"></a>
             <div class="project__top"><span class="project__no">02</span><span class="project__year">B.Sc. thesis</span></div>
             <div class="project__art art-dalton" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
             <h3>Autoencoder Daltonization</h3>
             <p>My bachelor thesis: a CNN autoencoder that enhances daltonized images for colour vision deficiency, benchmarked against glass-based correction: <b>+22.9%</b> distinct colours vs. VINO, <b>29%</b> better CCI vs. EnChroma CX1, in real time.</p>
             <ul class="tags"><li>CNN Autoencoder</li><li>SSIM · PSNR · LPIPS</li><li>Python</li></ul>
-            <span class="project__arrow">↗</span>
-          </a>
+            <div class="project__links">
+              <a class="game__link game__link--main" href="https://taneemahmed2013102.github.io/Daltonization/" target="_blank" rel="noopener" data-cursor="Open">Research site ↗</a>
+              <a class="game__link" href="https://github.com/TaneemAhmed2013102/Daltonization" target="_blank" rel="noopener" data-cursor="Code">GitHub ↗</a>
+            </div>
+          </article>
 
           <a class="project spot tilt reveal" data-cat="ml" href="https://github.com/TaneemAhmed2013102/Node-Classification" target="_blank" rel="noopener" data-cursor="Open">
             <div class="project__top"><span class="project__no">03</span><span class="project__year">GNN</span></div>
@@ -336,8 +353,33 @@
             <span class="project__arrow">↗</span>
           </a>
 
+          <article class="project spot game reveal" data-cat="web ios">
+            <div class="game__text">
+              <div class="project__top"><span class="project__no">04</span><span class="project__year">2026 · Web + iOS</span></div>
+              <h3>The Hidden Dark Lord</h3>
+              <p>A fan-made, Harry Potter–themed hidden-role game for 5–10 players. Everyone plays on their own phone, with an optional shared board on a laptop or TV. A dependency-free Python server keeps the rules, the hidden information and the bots, and streams each player only what they may see over Server-Sent Events. The native SwiftUI app joins the same rooms, so iPhones and browsers play together.</p>
+              <ul class="game__facts">
+                <li><b>5–10</b><span>players, bots fill empty seats</span></li>
+                <li><b>Web Audio</b><span>all music and sound made live, no audio files</span></li>
+                <li><b>One server</b><span>for iPhone, iPad and browser</span></li>
+              </ul>
+              <ul class="tags"><li>JavaScript</li><li>Python</li><li>SSE</li><li>SwiftUI</li><li>Web Audio</li></ul>
+              <div class="game__links">
+                <a class="game__link game__link--main" href="https://hidden-dark-lord.onrender.com/" target="_blank" rel="noopener" data-cursor="Play">Play in the browser ↗</a>
+                <a class="game__link" href="https://github.com/TaneemAhmed2013102/hidden-dark-lord" target="_blank" rel="noopener" data-cursor="Code">Web code ↗</a>
+                <a class="game__link" href="https://github.com/TaneemAhmed2013102/hidden-dark-lord-iOS" target="_blank" rel="noopener" data-cursor="Code">iOS app code ↗</a>
+              </div>
+              <p class="game__hint">First visit: the free server wakes up slowly. If the game doesn't load, refresh the page once.</p>
+            </div>
+            <div class="game__art">
+              <figure class="game__board"><img src="assets/img/hdl-board.jpg" alt="The shared game board: players around a table, the Patronus and Dark Mark decree tracks and six Horcrux places" loading="lazy" /><figcaption>Web · shared board</figcaption></figure>
+              <figure class="game__phone game__phone--a"><img src="assets/img/hdl-ios-home.jpg" alt="The iOS app's home screen with the crest and the form to join a room" loading="lazy" /></figure>
+              <figure class="game__phone game__phone--b"><img src="assets/img/hdl-ios-vote.jpg" alt="The iOS app during a vote: Lumos or Nox, with the decree tracks below" loading="lazy" /><figcaption>iOS · SwiftUI app</figcaption></figure>
+            </div>
+          </article>
+
           <a class="project spot tilt reveal" data-cat="ios" href="https://github.com/TaneemAhmed2013102/iOS-Swift-App-Development" target="_blank" rel="noopener" data-cursor="Open">
-            <div class="project__top"><span class="project__no">04</span><span class="project__year">2024 – 2025</span></div>
+            <div class="project__top"><span class="project__no">05</span><span class="project__year">2024 – 2025</span></div>
             <h3>iOS App Collection</h3>
             <ul class="apps">
               <li><b>Rulery</b><span>ARKit plane detection and 3D distance measurement with haptics</span></li>
@@ -351,18 +393,10 @@
           </a>
 
           <a class="project spot tilt reveal" data-cat="web" href="https://github.com/TaneemAhmed2013102/BechaKena_Scraper" target="_blank" rel="noopener" data-cursor="Open">
-            <div class="project__top"><span class="project__no">05</span><span class="project__year">2023</span></div>
+            <div class="project__top"><span class="project__no">06</span><span class="project__year">2023</span></div>
             <h3>BechaKena Scraper</h3>
             <p>Scrapes book listings from sites like Rokomari and Boibitan into MySQL. Django API with a ReactJS frontend.</p>
             <ul class="tags"><li>Python</li><li>Django</li><li>React</li><li>MySQL</li></ul>
-            <span class="project__arrow">↗</span>
-          </a>
-
-          <a class="project spot tilt reveal" data-cat="web" href="https://github.com/TaneemAhmed2013102/ShasthoSeba" target="_blank" rel="noopener" data-cursor="Open">
-            <div class="project__top"><span class="project__no">06</span><span class="project__year">2023</span></div>
-            <h3>ShasthoSeba</h3>
-            <p>A centralised hospital management system.</p>
-            <ul class="tags"><li>JavaScript</li></ul>
             <span class="project__arrow">↗</span>
           </a>
 
@@ -374,8 +408,16 @@
             <span class="project__arrow">↗</span>
           </a>
 
+          <a class="project spot tilt reveal" data-cat="web" href="https://github.com/TaneemAhmed2013102/ShasthoSeba" target="_blank" rel="noopener" data-cursor="Open">
+            <div class="project__top"><span class="project__no">08</span><span class="project__year">2023</span></div>
+            <h3>ShasthoSeba</h3>
+            <p>A centralised hospital management system.</p>
+            <ul class="tags"><li>JavaScript</li></ul>
+            <span class="project__arrow">↗</span>
+          </a>
+
           <a class="project spot tilt archive reveal" data-cat="web" href="https://github.com/TaneemAhmed2013102?tab=repositories" target="_blank" rel="noopener" data-cursor="Browse">
-            <div class="project__top"><span class="project__no">08</span><span class="project__year">Archive</span></div>
+            <div class="project__top"><span class="project__no">09</span><span class="project__year">Archive</span></div>
             <h3>Earlier experiments</h3>
             <ul class="archive__list">
               <li><span>JavaFX Project</span><span class="mono">Java</span></li>
@@ -395,28 +437,58 @@
         <p class="section-label reveal"><span>05</span> Interactive lab</p>
         <h2 class="section-title reveal">See the world the way <em class="serif">1 in 12 men</em> do.</h2>
         <p class="lab__intro reveal">
-          My research starts from this problem. Drag the handle to compare normal vision with a
-          simulated colour vision deficiency, then pick a type.
+          My research starts from this problem. Drag the handle to compare, and pick a type of colour
+          vision deficiency. Then switch the right side to <b>Daltonized</b> and view both sides as a
+          colour-blind viewer: the leaves that blur into one colour come back apart.
         </p>
 
         <div class="lab__wrap reveal">
           <div class="compare" id="compare" data-cursor="Drag">
-            <img src="assets/img/street.jpg" alt="Taneem walking down a colourful old-town street in Germany" class="compare__base" loading="lazy" />
+            <img src="assets/img/autumn-lab.jpg" alt="Taneem on a forest path in autumn, under yellow, orange and green trees with red leaves on the ground" class="compare__base" id="labLeft" />
             <div class="compare__overlay" id="compareOverlay">
-              <img src="assets/img/street.jpg" alt="" aria-hidden="true" id="cvdImg" style="filter:url(#deuteranopia)" loading="lazy" />
+              <img src="assets/img/autumn-lab.jpg" alt="" aria-hidden="true" id="labRight" />
             </div>
             <div class="compare__handle" id="compareHandle"><span>⟷</span></div>
-            <span class="compare__tag left">Normal vision</span>
-            <span class="compare__tag right" id="cvdTag">Deuteranopia</span>
+            <span class="compare__tag left" id="tagLeft">Normal vision</span>
+            <span class="compare__tag right" id="tagRight">Deuteranopia</span>
             <input type="range" min="0" max="100" value="50" id="compareRange" aria-label="Comparison slider" />
           </div>
           <div class="lab__controls">
-            <button class="cvd" data-cvd="protanopia">Protanopia<small>no red cones</small></button>
-            <button class="cvd active" data-cvd="deuteranopia">Deuteranopia<small>no green cones</small></button>
-            <button class="cvd" data-cvd="tritanopia">Tritanopia<small>no blue cones</small></button>
-            <button class="cvd" data-cvd="achromatopsia">Achromatopsia<small>no colour</small></button>
-            <a class="lab__link" href="https://github.com/TaneemAhmed2013102/Daltonization" target="_blank" rel="noopener" data-magnetic>Read the research ↗</a>
+            <p class="lab__label">Colour vision deficiency</p>
+            <button class="cvd" data-cvd="protan">Protanopia<small>no red cones</small></button>
+            <button class="cvd active" data-cvd="deutan">Deuteranopia<small>no green cones</small></button>
+            <button class="cvd" data-cvd="tritan">Tritanopia<small>no blue cones</small></button>
+            <p class="lab__label">Right side of the slider</p>
+            <div class="seg" role="group" aria-label="Right side of the slider">
+              <button class="seg__btn active" data-right="sim">Simulated</button>
+              <button class="seg__btn" data-right="dalt">Daltonized</button>
+            </div>
+            <p class="lab__label">Look at both sides as</p>
+            <div class="seg" role="group" aria-label="Look at both sides as" id="viewSeg">
+              <button class="seg__btn active" data-view="normal">Normal vision</button>
+              <button class="seg__btn" data-view="cvd">Colour-blind</button>
+            </div>
+            <p class="lab__note" id="labNote">The right side shows how the photo reaches a viewer with deuteranopia.</p>
+            <a class="lab__link" href="https://taneemahmed2013102.github.io/Daltonization/" target="_blank" rel="noopener" data-magnetic>Explore the full research ↗</a>
           </div>
+        </div>
+
+        <div class="result reveal" id="labResult" aria-live="polite">
+          <div class="result__head">
+            <p class="lab__label">Result · <span id="resType">deuteranopia</span></p>
+            <h3 class="result__title" id="resTitle"></h3>
+            <p class="result__text" id="resText"></p>
+          </div>
+          <div class="result__table" role="table" aria-label="Leaf colours as a colour-blind viewer sees them, before and after daltonization">
+            <div class="result__row result__row--head" role="row">
+              <span role="columnheader">Leaf colours from the photo</span>
+              <span role="columnheader">Seen colour-blind, original</span>
+              <span role="columnheader">Seen colour-blind, daltonized</span>
+              <span role="columnheader">Difference</span>
+            </div>
+            <div id="resRows"></div>
+          </div>
+          <p class="result__foot">Colours are averaged from the photo's leaves. Difference is the perceptual distance between the two colours (OKLab ΔE × 100): below about 3 they are hard to tell apart, above about 8 clearly different.</p>
         </div>
       </div>
     </section>
